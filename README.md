@@ -50,4 +50,6 @@ The Pages build keeps the catalog separate from the applications. The TypeScript
 
 `bun run build:pages` builds the overview, exports every app with its existing `EXPO_PUBLIC_GITHUB_PAGES_BASE_URL` seam, and then augments the result with the shared `github-pages-template` evidence routes. The deployment itself is delegated to `reusable-workflows`.
 
+`scripts/frame-pages-apps.ts` then adds the bar with the way back to the catalog, the page metadata and the handling of direct links to app screens. Only the public site gets these; the apps themselves do not contain them. A new app needs an entry in `pages/src/catalog.ts` and a picture in `pages/previews/<slug>.jpg` (780 × 488).
+
 GitHub Pages exposes one site per repository, so these are isolated app subsites rather than independent DNS subdomains. Moving an app to a separate custom domain later does not require sharing runtime state or changing its product authority.

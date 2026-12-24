@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { apps } from './catalog';
+import { apps, filterApps } from './catalog';
 
 const expoRoot = fileURLToPath(new URL('../../expo/', import.meta.url));
 
@@ -28,5 +28,18 @@ describe('Pages app catalog', () => {
       expect(app.description.trim().length).toBeGreaterThan(0);
       expect(['everyday', 'fine-arts']).toContain(app.category);
     }
+  });
+
+  test('has a preview picture for every app', () => {
+    for (const app of apps) {
+      expect(existsSync(fileURLToPath(new URL(`../previews/${app.slug}.jpg`, import.meta.url)))).toBe(true);
+    }
+  });
+
+  test('finds apps by any words in name, description or category', () => {
+    expect(filterApps('', 'all')).toHaveLength(apps.length);
+    expect(filterApps('barcode HOUSEHOLD', 'all').map((app) => app.slug)).toEqual(['inventory']);
+    expect(filterApps('fine arts', 'all').every((app) => app.category === 'fine-arts')).toBe(true);
+    expect(filterApps('sketchbook', 'everyday')).toEqual([]);
   });
 });
