@@ -179,7 +179,7 @@ export default function DocumentDetailScreen() {
         </View>
 
         <Text style={styles.sourceNote}>
-          The Vatican-hosted document remains the canonical reference. In-app text is enabled only for separately reviewed reader sources with explicit provenance.
+          The official text is on the Vatican website. Only some documents can also be read inside this app.
         </Text>
       </ScrollView>
     </SafeAreaView>

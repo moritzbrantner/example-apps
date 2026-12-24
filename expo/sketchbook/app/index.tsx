@@ -235,10 +235,9 @@ export default function SketchbookApp() {
     <SafeAreaView style={styles.safeArea}>
       <StatusBar style="dark" />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Text style={styles.eyebrow}>SKETCHBOOK</Text>
-        <Text style={styles.heading}>Draw first. Decide what it needs later.</Text>
+        <Text style={styles.heading}>Sketchbook</Text>
         <Text style={styles.subheading}>
-          A small vector sketchbook for gesture, composition, value, and ordinary drawing studies.
+          Draw freehand with different colors and line widths.
         </Text>
 
         <View style={styles.createRow}>
@@ -322,17 +321,17 @@ export default function SketchbookApp() {
             </View>
 
             <DrawingCanvas brushWidth={brushWidth} color={color} onStroke={commitStroke} sketch={selectedSketch} />
-            <Text style={styles.canvasHint}>Draw directly on the page. Strokes are stored as normalized vector points.</Text>
+            <Text style={styles.canvasHint}>Draw directly on the page.</Text>
           </>
         ) : (
           <View style={styles.emptyState}>
             <Text style={styles.emptyTitle}>Create a sketch to begin.</Text>
-            <Text style={styles.emptyText}>The first requirement is intentionally just drawing.</Text>
+            <Text style={styles.emptyText}>Enter a title above and press Create.</Text>
           </View>
         )}
 
         <Text style={styles.footer}>
-          This MVP does not yet claim pressure sensitivity, layers, reference images, or production-grade image/vector export.
+          Sketches are saved on this device. They cannot be exported yet.
         </Text>
       </ScrollView>
     </SafeAreaView>
@@ -342,7 +341,6 @@ export default function SketchbookApp() {
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#f1efe9' },
   content: { width: '100%', maxWidth: 980, alignSelf: 'center', padding: 20, paddingBottom: 48 },
-  eyebrow: { color: '#6a6963', fontSize: 12, fontWeight: '800', letterSpacing: 1.5 },
   heading: { color: '#20211f', fontSize: 36, fontWeight: '800', lineHeight: 42, letterSpacing: -1.2, marginTop: 8 },
   subheading: { color: '#6c6b65', fontSize: 15, lineHeight: 22, marginTop: 8 },
   createRow: { alignItems: 'center', flexDirection: 'row', gap: 10, marginTop: 22 },

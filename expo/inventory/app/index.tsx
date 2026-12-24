@@ -186,10 +186,9 @@ export default function InventoryApp() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Text style={styles.eyebrow}>HOUSEHOLD INVENTORY</Text>
-          <Text style={styles.heading}>Know what you have and where it is.</Text>
+          <Text style={styles.heading}>Household Inventory</Text>
           <Text style={styles.subheading}>
-            Local-first inventory with physical-code scanning and direct handoffs to other everyday apps.
+            Record what you have at home, how much is left, and where it is stored.
           </Text>
 
           {scanOpen ? (
@@ -224,21 +223,27 @@ export default function InventoryApp() {
             />
 
             <View style={styles.row}>
-              <TextInput
-                accessibilityLabel="Quantity"
-                keyboardType="decimal-pad"
-                onChangeText={setQuantity}
-                placeholder="1"
-                style={[styles.input, styles.rowInput]}
-                value={quantity}
-              />
-              <TextInput
-                accessibilityLabel="Unit"
-                onChangeText={setUnit}
-                placeholder="pcs"
-                style={[styles.input, styles.rowInput]}
-                value={unit}
-              />
+              <View style={styles.rowInput}>
+                <Text style={styles.smallLabel}>Quantity</Text>
+                <TextInput
+                  accessibilityLabel="Quantity"
+                  keyboardType="decimal-pad"
+                  onChangeText={setQuantity}
+                  placeholder="1"
+                  style={styles.input}
+                  value={quantity}
+                />
+              </View>
+              <View style={styles.rowInput}>
+                <Text style={styles.smallLabel}>Unit</Text>
+                <TextInput
+                  accessibilityLabel="Unit"
+                  onChangeText={setUnit}
+                  placeholder="pcs"
+                  style={styles.input}
+                  value={unit}
+                />
+              </View>
             </View>
 
             <TextInput
@@ -251,23 +256,29 @@ export default function InventoryApp() {
             />
 
             <View style={styles.row}>
-              <TextInput
-                accessibilityLabel="Barcode or QR value"
-                onChangeText={setBarcode}
-                placeholder="Barcode / QR"
-                placeholderTextColor="#7b817b"
-                style={[styles.input, styles.rowInput]}
-                value={barcode}
-              />
-              <TextInput
-                accessibilityLabel="Low stock threshold"
-                keyboardType="decimal-pad"
-                onChangeText={setLowAt}
-                placeholder="Low at"
-                placeholderTextColor="#7b817b"
-                style={[styles.input, styles.rowInput]}
-                value={lowAt}
-              />
+              <View style={styles.rowInput}>
+                <Text style={styles.smallLabel}>Barcode or QR code</Text>
+                <TextInput
+                  accessibilityLabel="Barcode or QR value"
+                  onChangeText={setBarcode}
+                  placeholder="Optional"
+                  placeholderTextColor="#7b817b"
+                  style={styles.input}
+                  value={barcode}
+                />
+              </View>
+              <View style={styles.rowInput}>
+                <Text style={styles.smallLabel}>Low stock at</Text>
+                <TextInput
+                  accessibilityLabel="Low stock threshold"
+                  keyboardType="decimal-pad"
+                  onChangeText={setLowAt}
+                  placeholder="0"
+                  placeholderTextColor="#7b817b"
+                  style={styles.input}
+                  value={lowAt}
+                />
+              </View>
             </View>
 
             <TextInput
@@ -293,7 +304,7 @@ export default function InventoryApp() {
 
           {message ? <Text style={styles.message}>{message}</Text> : null}
 
-          <Text style={styles.sectionTitle}>Items</Text>
+          <Text style={[styles.sectionTitle, styles.listTitle]}>Items</Text>
           <View style={styles.list}>
             {visibleItems.length === 0 ? (
               <Text style={styles.emptyText}>Nothing recorded yet.</Text>
@@ -366,7 +377,7 @@ export default function InventoryApp() {
           </View>
 
           <Text style={styles.footer}>
-            Inventory data stays on this device. Inter-app links carry only the item id, name, and location needed for the receiving action.
+            Your items stay on this device. The links to other apps pass on only the item’s id, name, and location.
           </Text>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -378,12 +389,13 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   safeArea: { flex: 1, backgroundColor: '#f5f3ed' },
   content: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 20, paddingBottom: 52 },
-  eyebrow: { color: '#657067', fontSize: 12, fontWeight: '800', letterSpacing: 1.4 },
   heading: { color: '#1f2921', fontSize: 34, fontWeight: '800', lineHeight: 39, letterSpacing: -1, marginTop: 8 },
   subheading: { color: '#687068', fontSize: 15, lineHeight: 22, marginTop: 8 },
   composer: { borderTopColor: '#d9dbd5', borderTopWidth: 1, marginTop: 24, paddingTop: 20 },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   sectionTitle: { color: '#273129', fontSize: 18, fontWeight: '800' },
+  listTitle: { marginTop: 28 },
+  smallLabel: { color: '#687068', fontSize: 12, fontWeight: '700', marginTop: 13 },
   scanButton: { borderColor: '#aeb9af', borderWidth: 1, borderRadius: 999, paddingHorizontal: 13, paddingVertical: 8 },
   scanButtonText: { color: '#31513a', fontSize: 13, fontWeight: '800' },
   input: { backgroundColor: '#fff', borderColor: '#d7d9d2', borderWidth: 1, borderRadius: 14, color: '#1f2921', fontSize: 16, marginTop: 10, paddingHorizontal: 14, paddingVertical: 12 },

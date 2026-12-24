@@ -114,9 +114,8 @@ export default function MoneyApp() {
       <StatusBar style="dark" />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Text style={styles.eyebrow}>MONEY</Text>
-          <Text style={styles.heading}>Know where the money went.</Text>
-          <Text style={styles.subheading}>A single-currency local ledger. No bank connection or account.</Text>
+          <Text style={styles.heading}>Money</Text>
+          <Text style={styles.subheading}>Note income and expenses in euros. No bank connection or account.</Text>
           {storageWarning ? <Text style={styles.storageWarning}>{storageWarning}</Text> : null}
 
           <View style={styles.statsRow}>
@@ -212,7 +211,7 @@ export default function MoneyApp() {
             )}
           </View>
 
-          <Text style={styles.footer}>Amounts are stored as integer cents in EUR on this device. No financial account or bank data is required.</Text>
+          <Text style={styles.footer}>Your entries are saved on this device.</Text>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -223,7 +222,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   safeArea: { flex: 1, backgroundColor: '#f5f3ed' },
   content: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 20, paddingBottom: 48 },
-  eyebrow: { color: '#657067', fontSize: 12, fontWeight: '800', letterSpacing: 1.4 },
   heading: { color: '#1f2921', fontSize: 34, fontWeight: '800', lineHeight: 39, letterSpacing: -1, marginTop: 8 },
   subheading: { color: '#687068', fontSize: 14, lineHeight: 21, marginTop: 10 },
   storageWarning: { color: '#8c3838', fontSize: 13, lineHeight: 19, marginTop: 10 },

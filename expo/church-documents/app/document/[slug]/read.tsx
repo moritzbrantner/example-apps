@@ -253,8 +253,7 @@ export default function ReaderScreen() {
           <View style={styles.downloadPanel}>
             <Text style={styles.sectionTitle}>Download text for offline reading</Text>
             <Text style={styles.bodyText}>
-              The text is downloaded only when you ask for it, then cached locally. Source
-              provenance is kept separately from your bookmarks and reading status.
+              The text is downloaded only when you ask for it, then kept on this device.
             </Text>
             <Text style={styles.provenance}>{selectedSource.provenanceNote}</Text>
             {error ? <Text style={styles.errorText}>{error}</Text> : null}

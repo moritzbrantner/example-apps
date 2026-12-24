@@ -244,10 +244,9 @@ export default function MusicPracticeApp() {
       <StatusBar style="dark" />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Text style={styles.eyebrow}>MUSIC PRACTICE</Text>
-          <Text style={styles.heading}>Practice, listen, adjust.</Text>
+          <Text style={styles.heading}>Music Practice</Text>
           <Text style={styles.subheading}>
-            A small practice notebook with a real timer and optional microphone takes. No streaks and no scoring.
+            Time your practice, note what you worked on, and record takes with the microphone.
           </Text>
 
           <View style={styles.timerPanel}>
@@ -335,7 +334,7 @@ export default function MusicPracticeApp() {
 
           {message ? <Text style={styles.message}>{message}</Text> : null}
 
-          <Text style={styles.sectionTitle}>Practice history</Text>
+          <Text style={[styles.sectionTitle, styles.listTitle]}>Practice history</Text>
           <View style={styles.list}>
             {orderedSessions.length === 0 ? (
               <Text style={styles.emptyText}>No practice sessions yet.</Text>
@@ -361,7 +360,9 @@ export default function MusicPracticeApp() {
           </View>
 
           <Text style={styles.footer}>
-            Native takes are kept in app document storage. This MVP makes no background-timer, tuning, pitch-analysis, or pedagogical-assessment guarantee.
+            {Platform.OS === 'web'
+              ? 'Notes and times are saved in this browser. Recorded takes are lost when you reload the page.'
+              : 'Notes, times, and recorded takes are saved on this device.'}
           </Text>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -373,13 +374,13 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   safeArea: { flex: 1, backgroundColor: '#f5f1e8' },
   content: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 20, paddingBottom: 52 },
-  eyebrow: { color: '#756d61', fontSize: 12, fontWeight: '800', letterSpacing: 1.4 },
   heading: { color: '#28231f', fontSize: 36, fontWeight: '800', lineHeight: 41, letterSpacing: -1.2, marginTop: 8 },
   subheading: { color: '#716a62', fontSize: 15, lineHeight: 22, marginTop: 8 },
   timerPanel: { alignItems: 'center', borderBottomColor: '#d8d0c4', borderBottomWidth: 1, borderTopColor: '#d8d0c4', borderTopWidth: 1, marginTop: 24, paddingVertical: 22 },
   timer: { color: '#2d2823', fontSize: 50, fontVariant: ['tabular-nums'], fontWeight: '700', letterSpacing: -2 },
   composer: { marginTop: 24 },
   sectionTitle: { color: '#332e28', fontSize: 18, fontWeight: '800' },
+  listTitle: { marginTop: 28 },
   input: { backgroundColor: '#fffdf9', borderColor: '#d9d1c5', borderWidth: 1, borderRadius: 14, color: '#28231f', fontSize: 16, marginTop: 10, paddingHorizontal: 14, paddingVertical: 12 },
   notesInput: { minHeight: 86, textAlignVertical: 'top' },
   recordPanel: { alignItems: 'center', borderColor: '#d9d1c5', borderRadius: 16, borderWidth: 1, flexDirection: 'row', gap: 12, marginTop: 12, padding: 13 },

@@ -121,9 +121,8 @@ export default function BorrowedApp() {
       <StatusBar style="dark" />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Text style={styles.eyebrow}>BORROWED & LENT</Text>
-          <Text style={styles.heading}>Remember where shared things went.</Text>
-          <Text style={styles.subheading}>Track loans without turning your contacts or possessions into a social network.</Text>
+          <Text style={styles.heading}>Borrowed & Lent</Text>
+          <Text style={styles.subheading}>Write down what you lent or borrowed, who has it, and when it is due back.</Text>
 
           <View style={styles.composer}>
             <Text style={styles.sectionTitle}>Record an item</Text>
@@ -194,7 +193,7 @@ export default function BorrowedApp() {
 
           {message ? <Text style={styles.message}>{message}</Text> : null}
 
-          <Text style={styles.sectionTitle}>Currently out</Text>
+          <Text style={[styles.sectionTitle, styles.listTitle]}>Currently out</Text>
           <View style={styles.list}>
             {active.length === 0 ? (
               <Text style={styles.emptyText}>No active loans.</Text>
@@ -249,7 +248,7 @@ export default function BorrowedApp() {
           ) : null}
 
           <Text style={styles.footer}>
-            Borrowed & Lent owns loan history. A link from Inventory is a reference, not duplicated inventory truth.
+            Your records stay on this device.
           </Text>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -261,11 +260,11 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   safeArea: { flex: 1, backgroundColor: '#f5f3ed' },
   content: { width: '100%', maxWidth: 720, alignSelf: 'center', padding: 20, paddingBottom: 52 },
-  eyebrow: { color: '#657067', fontSize: 12, fontWeight: '800', letterSpacing: 1.4 },
   heading: { color: '#1f2921', fontSize: 34, fontWeight: '800', lineHeight: 39, letterSpacing: -1, marginTop: 8 },
   subheading: { color: '#687068', fontSize: 15, lineHeight: 22, marginTop: 8 },
   composer: { borderTopColor: '#d9dbd5', borderTopWidth: 1, marginTop: 24, paddingTop: 20 },
   sectionTitle: { color: '#273129', fontSize: 18, fontWeight: '800' },
+  listTitle: { marginTop: 28 },
   choiceRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
   choice: { borderColor: '#cfd3cc', borderWidth: 1, borderRadius: 999, paddingHorizontal: 13, paddingVertical: 9 },
   choiceSelected: { backgroundColor: '#243c2b', borderColor: '#243c2b' },

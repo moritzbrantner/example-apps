@@ -107,9 +107,8 @@ export default function ConverterApp() {
         <ScrollView
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled">
-          <Text style={styles.eyebrow}>UNIT CONVERTER</Text>
-          <Text style={styles.heading}>Convert without the clutter.</Text>
-          <Text style={styles.subtitle}>Offline, deterministic, and quick to leave.</Text>
+          <Text style={styles.heading}>Unit Converter</Text>
+          <Text style={styles.subtitle}>Convert length, mass, temperature, volume, and speed. Works offline.</Text>
 
           <ScrollView
             horizontal
@@ -201,7 +200,7 @@ export default function ConverterApp() {
             1 {from.symbol} = {formatNumber(oneUnitResult)} {to.symbol}
           </Text>
           <Text style={styles.footer}>
-            Currency is excluded because exchange rates are not fixed units.
+            Currencies are not included because exchange rates change.
           </Text>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -219,12 +218,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 22,
     paddingBottom: 48,
-  },
-  eyebrow: {
-    color: '#657067',
-    fontSize: 12,
-    fontWeight: '800',
-    letterSpacing: 1.4,
   },
   heading: {
     color: '#1f2921',

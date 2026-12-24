@@ -70,7 +70,7 @@ export default function ChurchDocumentsScreen() {
           <Text style={styles.eyebrow}>Reference library</Text>
           <Text style={styles.title}>Church Documents</Text>
           <Text style={styles.intro}>
-            Find foundational documents, keep a private reading state, and open the canonical source when you are ready to read.
+            Search council documents and encyclicals, bookmark them, and mark what you have read.
           </Text>
         </View>
 
@@ -133,7 +133,7 @@ export default function ChurchDocumentsScreen() {
         ) : null}
 
         <Text style={styles.sourceNote}>
-          Catalog summaries are app-authored. The official source remains authoritative.
+          The summaries were written for this app. Open the official text for the exact wording.
         </Text>
       </ScrollView>
     </SafeAreaView>

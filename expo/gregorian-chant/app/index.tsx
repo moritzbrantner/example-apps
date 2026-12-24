@@ -26,16 +26,17 @@ export default function HomeScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.heading}>
           <Text style={styles.eyebrow}>Gregorian chant</Text>
-          <Text style={styles.title}>Library and practice</Text>
+          <Text style={styles.title}>Chants</Text>
           <Text style={styles.subtitle}>
-            GABC is the notation source. Playback and analysis are adapters, not chant business logic.
+            Choose a chant to read its Latin text and square-note score.
           </Text>
         </View>
 
         <TextInput
           accessibilityLabel="Search chants"
           onChangeText={setQuery}
-          placeholder="Search by incipit, text, mode, or use"
+          placeholder="Search by title, text, or mode"
+          placeholderTextColor="#766d60"
           style={styles.search}
           value={query}
         />
@@ -81,14 +82,13 @@ function ChantReader({ chant }: { chant: (typeof CHANTS)[number] }) {
       {chant.phrases.map((phrase) => (
         <View key={phrase.id} style={styles.phrase}>
           <Text style={styles.phraseText}>{phrase.latin}</Text>
-          <Text style={styles.pending}>timing pending recording evidence</Text>
         </View>
       ))}
 
       <Text style={styles.sectionTitle}>Notation</Text>
       {notation && gabc ? (
         <View style={styles.notation}>
-          <Text style={styles.notationLabel}>Rendered score · derived from canonical GABC</Text>
+          <Text style={styles.notationLabel}>Score</Text>
           <View style={styles.scoreFrame}>
             <GabcNotation
               dom={{ matchContents: true, scrollEnabled: false }}
@@ -97,17 +97,17 @@ function ChantReader({ chant }: { chant: (typeof CHANTS)[number] }) {
             />
           </View>
           <View style={styles.sourceBlock}>
-            <Text style={styles.sourceLabel}>Canonical GABC source</Text>
+            <Text style={styles.sourceLabel}>Score as GABC text (chant notation format)</Text>
             <Text selectable style={styles.gabc}>{notation.source}</Text>
           </View>
         </View>
       ) : (
-        <Text style={styles.pending}>GABC has not been ingested for this catalog entry yet.</Text>
+        <Text style={styles.pending}>There is no score for this chant yet.</Text>
       )}
 
       <Text style={styles.sectionTitle}>Practice audio</Text>
       <Text style={styles.body}>
-        The first slice deliberately does not invent phrase timings or duplicate a player. A recording adapter will bind local audio to these phrase IDs; media-player owns transport behavior and audio-analysis owns signal analysis.
+        There are no recordings yet.
       </Text>
     </View>
   );

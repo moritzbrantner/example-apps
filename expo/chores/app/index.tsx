@@ -207,14 +207,13 @@ export default function ChoresApp() {
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.heroRow}>
             <View style={styles.heroCopy}>
-              <Text style={styles.eyebrow}>SHARED CHORES</Text>
-              <Text style={styles.heading}>Make responsibility clear.</Text>
+              <Text style={styles.heading}>Shared Chores</Text>
               <Text style={styles.subheading}>
-                Recurring household work with simple rotation, without points, streaks, or a social feed.
+                Repeating household chores that rotate between the people you choose.
               </Text>
             </View>
             <Pressable onPress={() => void shareBoard()} style={styles.shareButton}>
-              <Text style={styles.shareButtonText}>Share snapshot</Text>
+              <Text style={styles.shareButtonText}>Share a copy</Text>
             </Pressable>
           </View>
 
@@ -229,7 +228,7 @@ export default function ChoresApp() {
               </Text>
               <View style={styles.actionRow}>
                 <Pressable onPress={acceptIncomingBoard} style={styles.textButton}>
-                  <Text style={styles.textButtonText}>Import snapshot</Text>
+                  <Text style={styles.textButtonText}>Replace my board</Text>
                 </Pressable>
                 <Pressable onPress={() => setIncomingBoard(null)} style={styles.textButton}>
                   <Text style={styles.deleteText}>Ignore</Text>
@@ -284,8 +283,14 @@ export default function ChoresApp() {
 
             <TextInput accessibilityLabel="Chore title" onChangeText={setTitle} placeholder="Bins, vacuum, water plants…" placeholderTextColor="#7b817b" style={styles.input} value={title} />
             <View style={styles.twoColumn}>
-              <TextInput accessibilityLabel="Repeat interval in days" keyboardType="number-pad" onChangeText={setIntervalDays} placeholder="Every N days" placeholderTextColor="#7b817b" style={[styles.input, styles.columnInput]} value={intervalDays} />
-              <TextInput accessibilityLabel="Next due date" autoCapitalize="none" onChangeText={setDueOn} placeholder="Due YYYY-MM-DD" placeholderTextColor="#7b817b" style={[styles.input, styles.columnInput]} value={dueOn} />
+              <View style={styles.columnInput}>
+                <Text style={styles.smallLabel}>Repeat every (days)</Text>
+                <TextInput accessibilityLabel="Repeat interval in days" keyboardType="number-pad" onChangeText={setIntervalDays} placeholder="Every N days" placeholderTextColor="#7b817b" style={styles.input} value={intervalDays} />
+              </View>
+              <View style={styles.columnInput}>
+                <Text style={styles.smallLabel}>Next due date</Text>
+                <TextInput accessibilityLabel="Next due date" autoCapitalize="none" onChangeText={setDueOn} placeholder="YYYY-MM-DD" placeholderTextColor="#7b817b" style={styles.input} value={dueOn} />
+              </View>
             </View>
 
             <Text style={styles.smallLabel}>Who participates in the rotation?</Text>
@@ -311,7 +316,7 @@ export default function ChoresApp() {
 
           {message ? <Text style={styles.message}>{message}</Text> : null}
 
-          <Text style={styles.sectionTitle}>Responsibilities</Text>
+          <Text style={[styles.sectionTitle, styles.listTitle]}>Responsibilities</Text>
           <View style={styles.list}>
             {orderedChores.length === 0 ? (
               <Text style={styles.emptyText}>No chores yet.</Text>
@@ -345,7 +350,7 @@ export default function ChoresApp() {
           </View>
 
           <Text style={styles.footer}>
-            Board sharing is an explicit snapshot in this MVP, not live synchronization. The receiving device chooses whether to replace its local board.
+            Sharing sends a copy of this board. Later changes are not synced. The other person decides whether the copy replaces their own board.
           </Text>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -359,7 +364,6 @@ const styles = StyleSheet.create({
   content: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 20, paddingBottom: 52 },
   heroRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 14 },
   heroCopy: { flex: 1, minWidth: 0 },
-  eyebrow: { color: '#657067', fontSize: 12, fontWeight: '800', letterSpacing: 1.4 },
   heading: { color: '#1f2921', fontSize: 34, fontWeight: '800', lineHeight: 39, letterSpacing: -1, marginTop: 8 },
   subheading: { color: '#687068', fontSize: 15, lineHeight: 22, marginTop: 8 },
   shareButton: { borderColor: '#aeb9af', borderWidth: 1, borderRadius: 999, paddingHorizontal: 13, paddingVertical: 9 },
@@ -370,6 +374,7 @@ const styles = StyleSheet.create({
   section: { borderTopColor: '#d9dbd5', borderTopWidth: 1, marginTop: 24, paddingTop: 20 },
   composer: { borderTopColor: '#d9dbd5', borderTopWidth: 1, marginTop: 24, paddingTop: 20 },
   sectionTitle: { color: '#273129', fontSize: 18, fontWeight: '800' },
+  listTitle: { marginTop: 28 },
   memberCreator: { flexDirection: 'row', gap: 8, alignItems: 'center' },
   memberInput: { flex: 1, minWidth: 0 },
   smallButton: { minHeight: 46, justifyContent: 'center', borderRadius: 12, backgroundColor: '#e4e8e2', paddingHorizontal: 16, marginTop: 10 },
