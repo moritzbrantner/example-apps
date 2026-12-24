@@ -5,7 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>Example apps</title>
-    <meta name="description" content="Runnable examples that dogfood reusable foundations." />
+    <meta name="description" content="Small apps for household, events, music and drawing that you can try in the browser without an account." />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Example apps" />
+    <meta property="og:description" content="Small apps for household, events, music and drawing that you can try in the browser without an account." />
+    <meta property="og:url" content="https://moritzbrantner.github.io/example-apps/" />
+    <meta property="og:image" content="https://moritzbrantner.github.io/example-apps/social.jpg" />
+    <meta property="og:image:alt" content="Screens of six of the example apps" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="./styles.css" />
     <script type="module" src="./assets/main.js"></script>
   </head>
@@ -13,29 +21,20 @@
     <header class="site-header">
       <a class="brand" href="./" aria-label="Example apps home">example-apps</a>
       <nav class="site-nav" aria-label="Project navigation">
-        <a href="./stats/">Stats</a>
-        <a href="./evidence/">Evidence</a>
-        <a href="https://github.com/moritzbrantner/example-apps">Source</a>
+        <a href="https://github.com/moritzbrantner/example-apps">Source on GitHub</a>
       </nav>
     </header>
     <main>
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">Runnable application catalog</p>
-        <h1 id="page-title">Small apps, isolated on purpose.</h1>
-        <p class="lede">Each example owns its product behavior and is built as an independent web app. Use this catalog to open a demo without coupling the apps to each other.</p>
+        <h1 id="page-title">Small apps to try in your browser</h1>
+        <p class="lede">Pick one and use it right away, without an account. What you enter is saved only in this browser.</p>
       </section>
       <section class="catalog" aria-labelledby="catalog-title">
-        <div class="catalog-heading">
-          <div>
-            <p class="eyebrow">Browse</p>
-            <h2 id="catalog-title">Applications</h2>
-          </div>
-          <p id="result-status" class="result-status" aria-live="polite"></p>
-        </div>
+        <h2 id="catalog-title" class="visually-hidden">Apps</h2>
         <form class="filters" id="filters" role="search">
           <label>
             <span>Search</span>
-            <input id="search" name="q" type="search" autocomplete="off" placeholder="Search apps" />
+            <input id="search" name="q" type="search" autocomplete="off" placeholder="Barcode, music…" />
           </label>
           <label>
             <span>Category</span>
@@ -46,11 +45,14 @@
             </select>
           </label>
         </form>
+        <p id="result-status" class="result-status" aria-live="polite"></p>
         <div id="app-list" class="app-list"></div>
+        <noscript><p class="empty">The app list and the apps need JavaScript. The <a href="https://github.com/moritzbrantner/example-apps/tree/main/expo">source of every app</a> is on GitHub.</p></noscript>
       </section>
     </main>
     <footer>
-      <p>Concrete applications that consume reusable foundations without becoming part of the template contract.</p>
+      <p>Each app is built with Expo and React Native and works on its own. They show how reusable app templates behave in real use.</p>
+      <p>For developers: <a href="./stats/">build statistics</a> and <a href="./evidence/">repository check results</a>.</p>
     </footer>
   </body>
 </html>

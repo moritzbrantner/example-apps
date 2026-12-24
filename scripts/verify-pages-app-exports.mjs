@@ -34,8 +34,15 @@ for (const appDirectory of appDirectories) {
     throw new Error(`Staged Expo app has no absolute bundled resource URL to verify: ${slug}`);
   }
 
+  if (!resourceUrls.includes("/example-apps/")) {
+    throw new Error(`Staged Expo app has no link back to the catalog: ${slug}`);
+  }
+
+  // Added by scripts/frame-pages-apps.ts; everything the app itself loads stays below its base URL.
+  const siteUrls = ["/example-apps/", "/example-apps/icon.svg"];
   const invalid = resourceUrls.filter(
-    (url) => url !== expectedBaseUrl && !url.startsWith(`${expectedBaseUrl}/`),
+    (url) =>
+      !siteUrls.includes(url) && url !== expectedBaseUrl && !url.startsWith(`${expectedBaseUrl}/`),
   );
 
   if (invalid.length > 0) {

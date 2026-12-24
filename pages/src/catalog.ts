@@ -7,22 +7,37 @@ export interface ExampleApp {
   category: AppCategory;
 }
 
+export const categoryLabels: Record<AppCategory, string> = {
+  everyday: 'Everyday',
+  'fine-arts': 'Fine arts',
+};
+
 export const apps: readonly ExampleApp[] = [
-  { slug: 'books', name: 'Books', description: 'Local-first reading library with ISBN scanning and optional Open Library metadata enrichment.', category: 'everyday' },
-  { slug: 'borrowed', name: 'Borrowed', description: 'Borrowing and lending records that can reference Inventory items.', category: 'everyday' },
-  { slug: 'chores', name: 'Chores', description: 'Recurring household responsibilities with rotation and explicit shareable snapshots.', category: 'everyday' },
-  { slug: 'church-documents', name: 'Church documents', description: 'Church document catalog with search, bookmarks, reading status, and official-text provenance.', category: 'everyday' },
-  { slug: 'contractions', name: 'Contractions', description: 'Local-first contraction timing log.', category: 'everyday' },
-  { slug: 'converter', name: 'Converter', description: 'Offline deterministic unit converter.', category: 'everyday' },
-  { slug: 'documents', name: 'Documents', description: 'Household document catalog with managed-file import/export and source references.', category: 'everyday' },
-  { slug: 'events', name: 'Events', description: 'Event organization workboard for invitees, commitments, setup, general work, and cleanup.', category: 'everyday' },
-  { slug: 'gifts', name: 'Gifts', description: 'Private local-first gift tracker with explicit regift provenance.', category: 'everyday' },
-  { slug: 'habits', name: 'Habits', description: 'Local-first habit tracker without streak or engagement mechanics.', category: 'everyday' },
-  { slug: 'inventory', name: 'Inventory', description: 'Household inventory with barcode/QR scanning and explicit cross-app handoffs.', category: 'everyday' },
-  { slug: 'maintenance', name: 'Maintenance', description: 'Maintenance history and due dates that can reference Inventory items.', category: 'everyday' },
-  { slug: 'meetings', name: 'Meetings', description: 'Collaborative meeting scheduler with attendance polling, reminders, and route-aware carpool matching.', category: 'everyday' },
-  { slug: 'money', name: 'Money', description: 'Local-first EUR ledger using integer cents.', category: 'everyday' },
-  { slug: 'gregorian-chant', name: 'Gregorian chant', description: 'Gregorian chant library and practice foundation with GABC authority and explicit audio seams.', category: 'fine-arts' },
-  { slug: 'music-practice', name: 'Music practice', description: 'Practice notebook with wall-clock timing and persistent native audio takes.', category: 'fine-arts' },
-  { slug: 'sketchbook', name: 'Sketchbook', description: 'Local-first vector sketchbook with freehand drawing, brush controls, undo, and redo.', category: 'fine-arts' },
+  { slug: 'books', name: 'Books', description: 'Keep a list of the books you have read, with notes and reviews. Scan or type an ISBN to look the book up at Open Library.', category: 'everyday' },
+  { slug: 'borrowed', name: 'Borrowed & Lent', description: 'Write down what you lent or borrowed, who has it, and when it is due back.', category: 'everyday' },
+  { slug: 'chores', name: 'Shared Chores', description: 'Plan repeating household chores and rotate them between the people you live with.', category: 'everyday' },
+  { slug: 'church-documents', name: 'Church Documents', description: 'Search council documents and encyclicals, bookmark them, and mark what you have read.', category: 'everyday' },
+  { slug: 'contractions', name: 'Contraction Timer', description: 'Time contractions with one large button and see their average length and interval.', category: 'everyday' },
+  { slug: 'converter', name: 'Unit Converter', description: 'Convert length, mass, temperature, volume and speed.', category: 'everyday' },
+  { slug: 'documents', name: 'Household Documents', description: 'List receipts, warranties, manuals and contracts so you can find them again.', category: 'everyday' },
+  { slug: 'events', name: 'Event Workboard', description: 'Plan an event: who is invited, who brings what, and who sets up and cleans up.', category: 'everyday' },
+  { slug: 'gifts', name: 'Gift Tracker', description: 'Remember which gifts you received, gave, and plan to give.', category: 'everyday' },
+  { slug: 'habits', name: 'Habits', description: 'Check off habits against a weekly target. It does not count streaks.', category: 'everyday' },
+  { slug: 'inventory', name: 'Household Inventory', description: 'Record what you have at home, how much is left, and where it is stored. Items can be added by barcode.', category: 'everyday' },
+  { slug: 'maintenance', name: 'Home Maintenance', description: 'Record when things at home were last serviced and see what is due next.', category: 'everyday' },
+  { slug: 'meetings', name: 'Meeting Planner', description: 'Try a sample group meeting: vote on dates, see what to bring, and see who drives whom.', category: 'everyday' },
+  { slug: 'money', name: 'Money', description: 'Note income and expenses in euros and see your balance for the month.', category: 'everyday' },
+  { slug: 'gregorian-chant', name: 'Gregorian Chant', description: 'Read chants with their Latin text and square-note scores.', category: 'fine-arts' },
+  { slug: 'music-practice', name: 'Music Practice', description: 'Time your practice, write down what you worked on, and record takes.', category: 'fine-arts' },
+  { slug: 'sketchbook', name: 'Sketchbook', description: 'Draw freehand with different colors and brush widths, with undo and redo.', category: 'fine-arts' },
 ] as const;
+
+/** Every word of the query has to occur somewhere in the name, description or category. */
+export function filterApps(query: string, category: string): ExampleApp[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  return apps.filter((app) => {
+    if (category !== 'all' && app.category !== category) return false;
+    const text = [app.name, app.description, categoryLabels[app.category]].join(' ').toLowerCase();
+    return words.every((word) => text.includes(word));
+  });
+}

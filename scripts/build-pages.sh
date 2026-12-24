@@ -7,7 +7,8 @@ cd "$repo_root"
 rm -rf dist
 mkdir -p dist/assets dist/apps
 cp pages/index.html dist/index.html
-cp pages/styles.css dist/styles.css
+cp pages/404.html pages/icon.svg pages/social.jpg pages/styles.css dist/
+cp -R pages/previews dist/previews
 bun build pages/src/main.ts --outfile dist/assets/main.js --target browser --minify
 
 for app in expo/*; do
@@ -50,6 +51,8 @@ NODE
   cp -R "$app/dist/." "dist/apps/$slug/"
   echo "::endgroup::"
 done
+
+bun scripts/frame-pages-apps.ts dist
 
 github_pages_template_ref="7696672835b8a33eb31607ce000e650775e0f0b8"
 template_root="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/github-pages-template-$github_pages_template_ref"
