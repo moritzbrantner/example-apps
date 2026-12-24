@@ -167,9 +167,8 @@ export default function MaintenanceApp() {
       <StatusBar style="dark" />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Text style={styles.eyebrow}>HOME MAINTENANCE</Text>
-          <Text style={styles.heading}>Keep ordinary things working.</Text>
-          <Text style={styles.subheading}>Record what was maintained and derive the next due date from real history.</Text>
+          <Text style={styles.heading}>Home Maintenance</Text>
+          <Text style={styles.subheading}>Record when things were last serviced and see what is due next.</Text>
 
           <View style={styles.composer}>
             <Text style={styles.sectionTitle}>Add maintained item</Text>
@@ -186,6 +185,7 @@ export default function MaintenanceApp() {
             />
             {inventoryItemId ? <Text style={styles.linkedText}>Linked to Household Inventory</Text> : null}
             <TextInput accessibilityLabel="Asset location" onChangeText={setLocation} placeholder="Location" placeholderTextColor="#7b817b" style={styles.input} value={location} />
+            <Text style={styles.smallLabel}>Repeat every (days)</Text>
             <TextInput accessibilityLabel="Maintenance interval in days" keyboardType="number-pad" onChangeText={setIntervalDays} placeholder="Interval in days" placeholderTextColor="#7b817b" style={styles.input} value={intervalDays} />
             <TextInput accessibilityLabel="Asset notes" onChangeText={setNotes} placeholder="Model, filter size, part number, notes…" placeholderTextColor="#7b817b" style={styles.input} value={notes} />
             <Pressable
@@ -202,7 +202,7 @@ export default function MaintenanceApp() {
 
           {message ? <Text style={styles.message}>{message}</Text> : null}
 
-          <Text style={styles.sectionTitle}>Maintenance</Text>
+          <Text style={[styles.sectionTitle, styles.listTitle]}>Maintenance</Text>
           <View style={styles.list}>
             {orderedAssets.length === 0 ? (
               <Text style={styles.emptyText}>No maintained items yet.</Text>
@@ -254,7 +254,7 @@ export default function MaintenanceApp() {
           </View>
 
           <Text style={styles.footer}>
-            Home Maintenance owns maintenance history. Inventory and Chores links are foreign references only; schedules are derived from explicit completion records.
+            The next due date is counted from the last time you pressed “Done today”. Your records stay on this device.
           </Text>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -266,11 +266,12 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   safeArea: { flex: 1, backgroundColor: '#f5f3ed' },
   content: { width: '100%', maxWidth: 720, alignSelf: 'center', padding: 20, paddingBottom: 52 },
-  eyebrow: { color: '#657067', fontSize: 12, fontWeight: '800', letterSpacing: 1.4 },
   heading: { color: '#1f2921', fontSize: 34, fontWeight: '800', lineHeight: 39, letterSpacing: -1, marginTop: 8 },
   subheading: { color: '#687068', fontSize: 15, lineHeight: 22, marginTop: 8 },
   composer: { borderTopColor: '#d9dbd5', borderTopWidth: 1, marginTop: 24, paddingTop: 20 },
   sectionTitle: { color: '#273129', fontSize: 18, fontWeight: '800' },
+  listTitle: { marginTop: 28 },
+  smallLabel: { color: '#687068', fontSize: 12, fontWeight: '700', marginTop: 13 },
   input: { backgroundColor: '#fff', borderColor: '#d7d9d2', borderWidth: 1, borderRadius: 14, color: '#1f2921', fontSize: 16, marginTop: 10, paddingHorizontal: 14, paddingVertical: 12 },
   linkedText: { color: '#526a58', fontSize: 12, fontWeight: '700', marginTop: 6 },
   primaryButton: { alignItems: 'center', backgroundColor: '#243c2b', borderRadius: 14, marginTop: 14, paddingVertical: 13 },

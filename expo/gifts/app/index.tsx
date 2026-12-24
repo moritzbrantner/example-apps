@@ -225,6 +225,7 @@ export default function GiftsApp() {
               accessibilityLabel="New person name"
               onChangeText={setNewPersonName}
               placeholder="Add a person"
+              placeholderTextColor="#7b817b"
               style={[styles.input, styles.personInput]}
               value={newPersonName}
             />
@@ -274,6 +275,7 @@ export default function GiftsApp() {
             accessibilityLabel="Gift title"
             onChangeText={setTitle}
             placeholder="What was it?"
+            placeholderTextColor="#7b817b"
             style={styles.input}
             value={title}
           />
@@ -284,6 +286,7 @@ export default function GiftsApp() {
             autoCapitalize="none"
             onChangeText={setDate}
             placeholder="YYYY-MM-DD"
+            placeholderTextColor="#7b817b"
             style={styles.input}
             value={date}
           />
@@ -293,6 +296,7 @@ export default function GiftsApp() {
             accessibilityLabel="Gift occasion"
             onChangeText={setOccasion}
             placeholder="Birthday, Christmas, visit…"
+            placeholderTextColor="#7b817b"
             style={styles.input}
             value={occasion}
           />
@@ -303,6 +307,7 @@ export default function GiftsApp() {
             multiline
             onChangeText={setNotes}
             placeholder="Optional details"
+            placeholderTextColor="#7b817b"
             style={[styles.input, styles.notesInput]}
             value={notes}
           />

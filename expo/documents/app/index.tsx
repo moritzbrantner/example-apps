@@ -211,17 +211,16 @@ export default function DocumentsApp() {
       <StatusBar style="dark" />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Text style={styles.eyebrow}>HOUSEHOLD DOCUMENTS</Text>
-          <Text style={styles.heading}>Keep the file with the thing it belongs to.</Text>
+          <Text style={styles.heading}>Household Documents</Text>
           <Text style={styles.subheading}>
-            Receipts, warranties, manuals, and contracts stay locally cataloged and can retain a reference to another everyday app.
+            Keep a list of your receipts, warranties, manuals, and contracts.
           </Text>
 
           {Platform.OS === 'web' ? (
             <View style={styles.notice}>
-              <Text style={styles.noticeTitle}>Web preview limitation</Text>
+              <Text style={styles.noticeTitle}>Files are not kept in the browser</Text>
               <Text style={styles.noticeText}>
-                Browser-selected files are temporary references. Durable managed-file storage and system file sharing are native-app capabilities in this MVP.
+                You can open a chosen file only until you reload the page. The title, category, and notes stay. The phone app also keeps the file.
               </Text>
             </View>
           ) : null}
@@ -292,7 +291,7 @@ export default function DocumentsApp() {
             />
           ) : null}
 
-          <Text style={styles.sectionTitle}>Documents</Text>
+          <Text style={[styles.sectionTitle, styles.listTitle]}>Documents</Text>
           <View style={styles.list}>
             {visibleDocuments.length === 0 ? (
               <Text style={styles.emptyText}>{documents.length === 0 ? 'No documents yet.' : 'No documents match.'}</Text>
@@ -313,7 +312,7 @@ export default function DocumentsApp() {
                       </Text>
                     ) : null}
                     {document.notes ? <Text style={styles.note}>{document.notes}</Text> : null}
-                    {!document.managedFile ? <Text style={styles.temporary}>Temporary browser file reference</Text> : null}
+                    {!document.managedFile ? <Text style={styles.temporary}>File can be opened until you reload the page</Text> : null}
                   </View>
                   <View style={styles.actionRow}>
                     <Pressable onPress={() => void shareDocument(document)} style={styles.textButton}>
@@ -329,7 +328,7 @@ export default function DocumentsApp() {
           </View>
 
           <Text style={styles.footer}>
-            This app owns document files and document metadata only. Linked Inventory and Maintenance objects remain owned by their source apps.
+            Your documents stay on this device.
           </Text>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -341,7 +340,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   safeArea: { flex: 1, backgroundColor: '#f5f3ed' },
   content: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 20, paddingBottom: 52 },
-  eyebrow: { color: '#657067', fontSize: 12, fontWeight: '800', letterSpacing: 1.4 },
   heading: { color: '#1f2921', fontSize: 34, fontWeight: '800', lineHeight: 39, letterSpacing: -1, marginTop: 8 },
   subheading: { color: '#687068', fontSize: 15, lineHeight: 22, marginTop: 8 },
   notice: { borderColor: '#d8cfb6', borderWidth: 1, borderRadius: 16, marginTop: 18, padding: 14 },
@@ -349,6 +347,7 @@ const styles = StyleSheet.create({
   noticeText: { color: '#756a4d', fontSize: 12, lineHeight: 18, marginTop: 4 },
   composer: { borderTopColor: '#d9dbd5', borderTopWidth: 1, marginTop: 24, paddingTop: 20 },
   sectionTitle: { color: '#273129', fontSize: 18, fontWeight: '800' },
+  listTitle: { marginTop: 28 },
   sourceRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 12, paddingVertical: 10 },
   sourceCopy: { flex: 1, minWidth: 0 },
   sourceLabel: { color: '#737a74', fontSize: 11, fontWeight: '700', textTransform: 'uppercase' },

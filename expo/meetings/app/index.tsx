@@ -128,27 +128,22 @@ export default function HomeScreen() {
       <StatusBar style="dark" />
       <ScrollView contentContainerStyle={styles.page}>
         <View style={styles.header}>
-          <Text style={styles.eyebrow}>Meeting Planner · group meeting</Text>
+          <Text style={styles.eyebrow}>Meeting Planner · sample meeting</Text>
           <Text style={styles.title}>{meeting.title}</Text>
           <Text style={styles.muted}>{meeting.destination.label}</Text>
         </View>
 
         <View style={styles.notice}>
-          <Text style={styles.noticeTitle}>You joined as a guest</Text>
+          <Text style={styles.noticeTitle}>You are Maria, a guest</Text>
           <Text style={styles.bodyText}>
-            Your answers and responsibilities belong to this participant identity. Creating an
-            account later can claim the same identity without changing commitments.
+            The people and answers here are examples. Your changes are lost when you reload the page.
           </Text>
-          <Pressable style={styles.secondaryButton} accessibilityRole="button">
-            <Text style={styles.secondaryButtonText}>Create optional account</Text>
-          </Pressable>
         </View>
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Proposed dates</Text>
           <Text style={styles.bodyText}>
-            Available, if needed, and unavailable remain separate signals. The ranking policy lives
-            in the domain rather than the view.
+            Say when you can come. The date that suits most people moves to the top.
           </Text>
           {rankings.map((ranking, index) => {
             const current = meeting.availability.find(
@@ -214,10 +209,9 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Calculated carpools</Text>
+          <Text style={styles.sectionTitle}>Who drives whom</Text>
           <Text style={styles.bodyText}>
-            The optimizer maximizes seated passengers first, then minimizes total route detour. A
-            routing adapter supplies road travel costs; seat allocation stays in the meeting domain.
+            As many people as possible get a seat, with the shortest detours for the drivers.
           </Text>
           {carpoolPlan.matches.map((match) => (
             <View style={styles.card} key={match.requestId}>
@@ -251,8 +245,6 @@ const styles = StyleSheet.create({
   notice: { borderWidth: 1, borderColor: '#d6d0c4', borderRadius: 16, padding: 16, gap: 10, backgroundColor: '#fff' },
   noticeTitle: { fontSize: 18, fontWeight: '700' },
   bodyText: { fontSize: 15, lineHeight: 22, opacity: 0.78 },
-  secondaryButton: { alignSelf: 'flex-start', borderWidth: 1, borderColor: '#292722', borderRadius: 999, paddingHorizontal: 14, paddingVertical: 9 },
-  secondaryButtonText: { fontWeight: '700' },
   section: { gap: 12 },
   sectionTitle: { fontSize: 22, fontWeight: '800' },
   card: { borderWidth: 1, borderColor: '#ded9ce', borderRadius: 16, padding: 15, gap: 10, backgroundColor: '#fff' },

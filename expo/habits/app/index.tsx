@@ -146,8 +146,7 @@ export default function HabitsApp() {
       <StatusBar style="dark" />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Text style={styles.eyebrow}>HABITS</Text>
-          <Text style={styles.heading}>Track what you want to practice.</Text>
+          <Text style={styles.heading}>Habits</Text>
           <Text style={styles.summary}>
             {doneToday} of {habits.length} checked in today
           </Text>
@@ -217,7 +216,7 @@ export default function HabitsApp() {
           </View>
 
           <Text style={styles.footer}>
-            No streak pressure, badges, feed, or account. The record belongs to this device.
+            Your habits are saved on this device.
           </Text>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -229,7 +228,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   safeArea: { flex: 1, backgroundColor: '#f5f3ed' },
   content: { width: '100%', maxWidth: 720, alignSelf: 'center', padding: 20, paddingBottom: 48 },
-  eyebrow: { color: '#657067', fontSize: 12, fontWeight: '800', letterSpacing: 1.4 },
   heading: { color: '#1f2921', fontSize: 34, fontWeight: '800', lineHeight: 39, letterSpacing: -1, marginTop: 8 },
   summary: { color: '#687068', fontSize: 14, fontWeight: '600', marginTop: 10 },
   storageWarning: { color: '#8c3838', fontSize: 13, lineHeight: 19, marginTop: 10 },

@@ -286,7 +286,7 @@ function AddBookView({
       <Text style={styles.eyebrow}>ADD A BOOK</Text>
       <Text style={styles.heading}>Scan the ISBN</Text>
       <Text style={styles.subtitle}>
-        Book barcodes normally encode ISBN-13 as EAN-13. The ISBN is validated before anything is saved.
+        Scan the barcode on the back of the book, or enter the number printed next to it.
       </Text>
 
       <View style={styles.scannerCard}>
@@ -352,7 +352,7 @@ function AddBookView({
 
       {message ? <Text style={styles.lookupMessage}>{message}</Text> : null}
       <Text style={styles.attribution}>
-        Saved books remain local. When online, Open Library is queried only to enrich book metadata.
+        Your books are saved on this device. The ISBN is sent to Open Library to look up title, author, and cover.
       </Text>
     </ScrollView>
   );
@@ -373,7 +373,13 @@ function BookDetail({
     onChange({ ...book, ...patch, updatedAt: new Date().toISOString() });
 
   const confirmDelete = () => {
-    Alert.alert('Remove book?', 'Your notes and review for this book will also be removed from this device.', [
+    const consequence = 'Your notes and review for this book will also be removed from this device.';
+    // Alert.alert does nothing in react-native-web.
+    if (Platform.OS === 'web') {
+      if (window.confirm(`Remove book? ${consequence}`)) onDelete();
+      return;
+    }
+    Alert.alert('Remove book?', consequence, [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Remove', style: 'destructive', onPress: onDelete },
     ]);

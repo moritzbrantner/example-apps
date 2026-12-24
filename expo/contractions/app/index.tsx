@@ -94,8 +94,7 @@ export default function ContractionsApp() {
     <SafeAreaView style={styles.safeArea}>
       <StatusBar style="dark" />
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.eyebrow}>CONTRACTIONS</Text>
-        <Text style={styles.heading}>One large button. Accurate timing.</Text>
+        <Text style={styles.heading}>Contraction Timer</Text>
         <Text style={styles.subheading}>Start when a contraction begins. Stop when it ends.</Text>
         {storageWarning ? <Text style={styles.storageWarning}>{storageWarning}</Text> : null}
 
@@ -172,7 +171,7 @@ export default function ContractionsApp() {
           )}
         </View>
 
-        <Text style={styles.footer}>The active start time and completed timings are stored locally so an in-progress timer survives a reload.</Text>
+        <Text style={styles.footer}>Times are saved on this device. A running timer continues after a reload.</Text>
       </ScrollView>
     </SafeAreaView>
   );
@@ -181,7 +180,6 @@ export default function ContractionsApp() {
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#f5f3ed' },
   content: { width: '100%', maxWidth: 720, alignSelf: 'center', padding: 20, paddingBottom: 48 },
-  eyebrow: { color: '#657067', fontSize: 12, fontWeight: '800', letterSpacing: 1.4 },
   heading: { color: '#1f2921', fontSize: 34, fontWeight: '800', lineHeight: 39, letterSpacing: -1, marginTop: 8 },
   subheading: { color: '#687068', fontSize: 14, lineHeight: 21, marginTop: 10 },
   storageWarning: { color: '#8c3838', fontSize: 13, lineHeight: 19, marginTop: 10 },

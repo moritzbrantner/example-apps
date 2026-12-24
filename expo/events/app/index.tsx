@@ -238,9 +238,8 @@ export default function EventWorkboardApp() {
       <StatusBar style="dark" />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Text style={styles.eyebrow}>EVENT WORKBOARD</Text>
-          <Text style={styles.heading}>Organize the people and the work around an event.</Text>
-          <Text style={styles.subheading}>Invitations, things to bring, setup, general work, and cleanup stay visible in one local board.</Text>
+          <Text style={styles.heading}>Event Workboard</Text>
+          <Text style={styles.subheading}>Plan who comes, who brings what, and who sets up and cleans up.</Text>
 
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>New event</Text>
@@ -370,13 +369,13 @@ export default function EventWorkboardApp() {
               </View>
 
               <View style={styles.bottomActions}>
-                <Pressable onPress={() => void Share.share({ title: selectedEvent.title, message: buildEventImportHandoff(selectedEvent) }).catch(() => setMessage('This device could not open a share target.'))} style={styles.textButton}><Text style={styles.actionText}>Share event snapshot</Text></Pressable>
+                <Pressable onPress={() => void Share.share({ title: selectedEvent.title, message: buildEventImportHandoff(selectedEvent) }).catch(() => setMessage('This device could not open a share target.'))} style={styles.textButton}><Text style={styles.actionText}>Share a copy</Text></Pressable>
                 <Pressable onPress={removeSelectedEvent} style={styles.textButton}><Text style={styles.deleteText}>Remove event</Text></Pressable>
               </View>
             </>
           ) : <Text style={styles.empty}>Create an event to start organizing invitations and responsibilities.</Text>}
 
-          <Text style={styles.footer}>Shared snapshots create deliberate local copies; they are not live synchronization. Inventory links remain references to the source item.</Text>
+          <Text style={styles.footer}>Sharing sends a copy of the event. Later changes are not synced.</Text>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -385,7 +384,7 @@ export default function EventWorkboardApp() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 }, safeArea: { flex: 1, backgroundColor: '#f5f3ed' }, content: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 20, paddingBottom: 56 },
-  eyebrow: { color: '#657067', fontSize: 12, fontWeight: '800', letterSpacing: 1.4 }, heading: { color: '#1f2921', fontSize: 34, fontWeight: '800', lineHeight: 39, letterSpacing: -1, marginTop: 8 }, subheading: { color: '#687068', fontSize: 15, lineHeight: 22, marginTop: 8 },
+  heading: { color: '#1f2921', fontSize: 34, fontWeight: '800', lineHeight: 39, letterSpacing: -1, marginTop: 8 }, subheading: { color: '#687068', fontSize: 15, lineHeight: 22, marginTop: 8 },
   section: { borderTopColor: '#d9dbd5', borderTopWidth: 1, marginTop: 24, paddingTop: 20 }, sectionTitle: { color: '#273129', fontSize: 19, fontWeight: '800' }, eventHeader: { marginTop: 24 }, eventTitle: { color: '#273129', fontSize: 26, fontWeight: '800', letterSpacing: -0.5 },
   input: { backgroundColor: '#fff', borderColor: '#d7d9d2', borderWidth: 1, borderRadius: 14, color: '#1f2921', fontSize: 16, marginTop: 10, paddingHorizontal: 14, paddingVertical: 12 }, row: { flexDirection: 'row', gap: 10 }, rowInput: { flex: 1, minWidth: 0 },
   primaryButton: { alignItems: 'center', backgroundColor: '#243c2b', borderRadius: 14, marginTop: 14, paddingVertical: 13 }, primaryButtonText: { color: '#fff', fontWeight: '800' }, smallButton: { alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', backgroundColor: '#e3e8e1', borderRadius: 14, marginTop: 10, paddingHorizontal: 16 }, smallButtonText: { color: '#31513a', fontWeight: '800' }, disabled: { opacity: 0.4 }, pressed: { opacity: 0.68 },

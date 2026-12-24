@@ -4,8 +4,8 @@
     "name": "Example apps",
     "repository": "moritzbrantner/example-apps",
     "basePath": "/example-apps/",
-    "kicker": "Runnable application catalog",
-    "description": "Concrete applications that dogfood reusable foundations while remaining independently understandable."
+    "kicker": "Small apps to try in your browser",
+    "description": "Build statistics and repository check results for the example apps."
   },
   "preferences": {
     "defaults": {
