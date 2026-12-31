@@ -3,29 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Page not found · Example apps</title>
-    <link rel="icon" href="/example-apps/icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/example-apps/styles.css" />
+    <title>The example apps have moved</title>
     <script>
-      // GitHub Pages has no files for screens inside an app, such as
-      // apps/church-documents/document/lumen-gentium. Open the app and hand it the
-      // screen; the script added by scripts/frame-pages-apps.ts restores the address.
-      const inApp = location.pathname.match(/^(\/example-apps\/apps\/[a-z0-9-]+\/)(.+)$/);
-      if (inApp) {
-        fetch(inApp[1], { method: 'HEAD' }).then((response) => {
-          if (response.ok) location.replace(inApp[1] + '?screen=' + encodeURIComponent(inApp[2] + location.search + location.hash));
-        });
-      }
+      // /example-apps/apps/books/… is now https://st-boniface.github.io/books/…
+      const app = location.pathname.match(/^\/example-apps\/apps\/([a-z-]+)(?:\/(.*))?$/);
+      location.replace('https://st-boniface.github.io/' + (app ? app[1] + '/' + (app[2] || '') + location.search + location.hash : ''));
     </script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="/example-apps/">example-apps</a>
-    </header>
-    <main>
-      <h1>Page not found</h1>
-      <p class="lede">There is nothing at this address. <a href="/example-apps/">See all example apps</a></p>
-    </main>
+    <p>The example apps have moved to <a href="https://st-boniface.github.io/">st-boniface.github.io</a>.</p>
   </body>
 </html>
